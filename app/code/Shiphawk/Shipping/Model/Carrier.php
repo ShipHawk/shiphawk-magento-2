@@ -179,7 +179,8 @@ class Carrier extends AbstractCarrier implements CarrierInterface
         $methodTitle = $rate->service_name;
 
         $rateResultMethod->setData('method_title', $methodTitle);
-        $rateResultMethod->setData('method', $methodTitle . '_' . $rate->carrier);
+        // No underscore in the method code: Adobe Payment Services splits the full code on every underscore.
+        $rateResultMethod->setData('method', str_replace('_', '-', $rate->carrier . '-' . $methodTitle));
         $rateResultMethod->setPrice($rate->price);
         $rateResultMethod->setData('cost', $rate->price);
 
